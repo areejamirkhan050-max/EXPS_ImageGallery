@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXPS Nexus - Executive Gallery Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --card-bg: rgba(241, 245, 249, 0.9);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --accent-glow: #0284c7;
+            --accent-gradient:
+        linear-gradient(135deg, #0284c7 0%, #4f46e5 50%, #9333ea 100%);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+}
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.08) 0%, transparent 40%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-section {
+            text-align: center;
+            max-width: 650px;
+            margin-bottom: 45px;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 30px;
+            color: #38bdf8;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .header-section h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+        }
+
+        .header-section p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* Filter Pills Bar */
+        .filter-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 50px;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 8px;
+            border-radius: 40px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            border: none;
+            background: transparent;
+            color: #ffffff;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+            color: #ffffff;
+        }
+
+        .filter-btn.active {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Gallery Grid */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1240px;
+        }
+
+        .gallery-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .img-box {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-card:hover .img-box img {
+            transform: scale(1.08);
+        }
+
+        .card-details {
+            padding: 22px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(18, 26, 45, 0.8);
+        }
+
+        .card-details h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-glow);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            letter-spacing: 0.5px;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 17, 0.92);
+            backdrop-filter: blur(25px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-stage {
+            position: relative;
+            max-width: 80%;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-stage img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+        }
+
+        .lightbox-title {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .close-trigger {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-trigger:hover {
+            background: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .arrow-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .arrow-nav:hover {
+            background: var(--accent-glow);
+            color: #000;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .arrow-prev { left: 40px; }
+        .arrow-next { right: 40px; }
+    </style>
+</head>
+<body>
+
+<div class="header-section">
+    <span class="brand-badge">EXPS Nexus Frontend</span>
+    <h1>Interactive Media Gallery</h1>
+    <p>A responsive media showcase featuring dynamic filtering, smooth lightbox navigation, and modern micro-interactions.</p>
+</div>
+
+<div class="filter-wrapper">
+    <button class="filter-btn active" onclick="filterData('all', event)">All Items</button>
+    <button class="filter-btn" onclick="filterData('nature', event)">Nature</button>
+    <button class="filter-btn" onclick="filterData('architecture', event)">Architecture</button>
+    <button class="filter-btn" onclick="filterData('tech', event)">Technology</button>
+</div>
+
+<div class="gallery-container" id="galleryContainer"></div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+    <div class="close-trigger" onclick="closeModal()">&times;</div>
+    <div class="arrow-nav arrow-prev" onclick="navigateModal(-1)">&#10094;</div>
+    <div class="lightbox-stage">
+        <img id="modalImg" src="" alt="">
+        <div class="lightbox-title" id="modalTitle"></div>
+    </div>
+    <div class="arrow-nav arrow-next" onclick="navigateModal(1)">&#10095;</div>
+</div>
+
+<script>
+    const galleryItems = [
+        {
+            src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80',
+            category: 'nature',
+            title: 'Yosemite National Valley'
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
+            category: 'architecture',
+            title: 'Modern Glass Tower'
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
+            category: 'tech',
+            title: 'Quantum Microprocessor'
+        },
+        {
+            src: 'https://picsum.photos/id/1015/1000/600',
+        category: 'nature',
+        title: 'Mist Covered Pines'
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80',
+            category: 'architecture',
+            title: 'Minimalist Interior Space'
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80',
+            category: 'tech',
+            title: 'Cyber Security Matrix'
+        }
+    ];
+
+    let activeItems = [...galleryItems];
+    let activeIndex = 0;
+
+    function renderCards() {
+        const container = document.getElementById('galleryContainer');
+        container.innerHTML = '';
+
+        activeItems.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'gallery-card';
+            card.innerHTML = `
+                <div class="img-box">
+                    <img src="${item.src}" alt="${item.title}">
+                </div>
+                <div class="card-details">
+                    <h3>${item.title}</h3>
+                    <span class="category-tag">${item.category}</span>
+                </div>
+            `;
+            card.onclick = () => openModal(index);
+            container.appendChild(card);
+        });
+    }
+
+    function filterData(category, event) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        if(event) event.target.classList.add('active');
+
+        if (category === 'all') {
+            activeItems = [...galleryItems];
+        } else {
+            activeItems = galleryItems.filter(item => item.category === category);
+        }
+        renderCards();
+    }
+
+    function openModal(index) {
+        activeIndex = index;
+        const overlay = document.getElementById('lightboxOverlay');
+        document.getElementById('modalImg').src = activeItems[activeIndex].src;
+        document.getElementById('modalTitle').textContent = activeItems[activeIndex].title;
+        overlay.classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('lightboxOverlay').classList.remove('active');
+    }
+
+    function navigateModal(direction) {
+        activeIndex += direction;
+        if (activeIndex < 0) activeIndex = activeItems.length - 1;
+        if (activeIndex >= activeItems.length) activeIndex = 0;
+        openModal(activeIndex);
+    }
+
+    document.getElementById('lightboxOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxOverlay') closeModal();
+    });
+
+    // Initialize Render
+    renderCards();
+</script>
+</body>
+</html>
